@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hikmah Poster – TikTok verbinden</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1d2b24;background:#fbf8f1}
+h1{color:#0f4d3a}input,select,button{font-size:17px;padding:10px;border-radius:10px;border:1px solid #bbb;width:100%;box-sizing:border-box;margin:6px 0}
+button{background:#0f4d3a;color:#fff;border:0;cursor:pointer}code{display:block;word-break:break-all;background:#fff;border:1px solid #ccc;padding:12px;border-radius:10px;font-size:15px}
+.hint{color:#555;font-size:.95em}footer{margin-top:3em;font-size:.9em;color:#666}a{color:#0f6b50}</style></head><body>
+<h1>Hikmah Poster × TikTok</h1>
+<div id="start">
+<p>Connect a Hikmah TikTok account so that Hikmah Poster can publish the daily videos from the Hikmah app.</p>
+<label>Client key</label><input id="key" placeholder="Client key">
+<label>Account</label><select id="acc"><option value="de">Deutsch (DE)</option><option value="tr">Türkçe (TR)</option></select>
+<button onclick="go()">Mit TikTok verbinden / Continue with TikTok</button>
+<p class="hint">Vorher in TikTok mit dem richtigen Account eingeloggt sein.</p>
+</div>
+<div id="done" hidden>
+<p><b>Verbunden!</b> Account: <span id="who"></span>. Kopiere diesen Code (gilt nur wenige Minuten):</p>
+<code id="code"></code><button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent);this.textContent='Kopiert ✓'">Code kopieren</button>
+<p class="hint">Dann auf GitHub: Actions → „TikTok verbinden“ → Run workflow → Code einfügen.</p>
+</div>
+<p id="err" style="color:#b00"></p>
+<footer><a href="./">Hikmah Poster</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+<script>
+const q=new URLSearchParams(location.search), redirect=location.origin+location.pathname;
+document.getElementById('key').value=localStorage.ttkey||'';
+function go(){const k=document.getElementById('key').value.trim(),a=document.getElementById('acc').value;
+ if(!k){alert('Client key fehlt');return}localStorage.ttkey=k;
+ location.href='https://www.tiktok.com/v2/auth/authorize/?'+new URLSearchParams({client_key:k,response_type:'code',
+  scope:'user.info.basic,video.publish,video.upload',redirect_uri:redirect,state:a});}
+if(q.get('code')){document.getElementById('start').hidden=true;document.getElementById('done').hidden=false;
+ document.getElementById('code').textContent=q.get('code');document.getElementById('who').textContent=(q.get('state')||'?').toUpperCase();}
+if(q.get('error'))document.getElementById('err').textContent='Fehler: '+q.get('error')+' '+(q.get('error_description')||'');
+</script></body></html>
